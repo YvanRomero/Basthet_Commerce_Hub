@@ -1,0 +1,32 @@
+---
+import type { ProductEntry } from '../../lib/catalogTypes';
+import ProductMediaBox from '../shared/ProductMediaBox.astro';
+import ComparisonTable from '../shared/ComparisonTable.astro';
+import AffiliateCtaButton from '../shared/AffiliateCtaButton.astro';
+import AffiliateDisclosureBar from '../shared/AffiliateDisclosureBar.astro';
+
+interface Props { product: ProductEntry; }
+const { product } = Astro.props;
+const accent = '#f97316';
+const priceText = product.verifiedPrice !== null ? `${product.currency} ${product.verifiedPrice.toFixed(2)}` : 'Price Not Verified';
+---
+<section class="card" style={`border-color:${accent}66;`}>
+  <div style="padding:10px 14px; border-radius:10px; background:rgba(249,115,22,0.12); border:1px solid rgba(249,115,22,0.35); margin-bottom:16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <strong style={`color:${accent};`}>06 · Seasonal Offers</strong>
+    <span style="font-size:0.85rem; color:var(--muted);">Campaign: {product.campaignTag ?? 'Seasonal Window'}</span>
+  </div>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+    <ProductMediaBox imageUrl={product.imageUrl} imageAlt={product.imageAlt} isSampleDemo={product.isSampleDemo} accentHex={accent} />
+    <div>
+      <h1 style="margin:0 0 8px;">{product.title}</h1>
+      <p style="color:var(--muted); margin:0 0 10px;">{product.brand} · Merchant: {product.merchant}</p>
+      <div style={`font-size:1.75rem; font-weight:900; color:${accent}; margin-bottom:8px;`}>{priceText}</div>
+      <p style="font-size:0.9rem; margin:0 0 8px;"><strong>Availability:</strong> {product.availability} (Checked: {product.checkedAt ?? 'Not checked'})</p>
+      <p style="color:var(--muted); font-size:0.9rem; margin:0 0 16px;">{product.description}</p>
+      <AffiliateCtaButton affiliateUrl={product.affiliateUrl} merchant={product.merchant} accentHex={accent} />
+    </div>
+  </div>
+  <h2 style="margin:22px 0 10px; font-size:1.1rem;">Seasonal Store Comparison</h2>
+  <ComparisonTable comparisons={product.comparisons} currency={product.currency} />
+  <AffiliateDisclosureBar merchant={product.merchant} isSampleDemo={product.isSampleDemo} />
+</section>

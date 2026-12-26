@@ -1,0 +1,19 @@
+---
+import catalog from '../../data/catalog.json';
+
+interface Props {
+  merchant: string;
+  isSampleDemo?: boolean;
+}
+
+const { merchant, isSampleDemo = false } = Astro.props;
+---
+<aside
+  aria-label="Affiliate disclosure"
+  style="margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #070b18; border: 1px solid var(--border); font-size: 0.82rem; color: var(--muted);"
+>
+  <strong>Affiliate Disclosure ({merchant}):</strong>{' '}
+  {isSampleDemo
+    ? 'This is a sample template preview. No real affiliate link or merchant offer is active here.'
+    : catalog.siteConfig.affiliateDisclosure}
+</aside>

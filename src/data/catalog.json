@@ -6,16 +6,16 @@
     "contactEmail": "contact@best-deals-hub.pages.dev"
   },
   "templates": [
-    { "id": "fair-price", "label": "Fair Price" },
-    { "id": "featured-deal", "label": "Featured Deal" },
-    { "id": "smart-bundle", "label": "Smart Bundle" },
-    { "id": "price-comparator", "label": "Price Comparator" },
-    { "id": "budget-bookstore", "label": "Budget Bookstore" },
-    { "id": "seasonal-campaign", "label": "Seasonal Campaign" },
-    { "id": "tech-gadgets", "label": "Tech & Gadgets" },
-    { "id": "home-essentials", "label": "Home Essentials" },
-    { "id": "editorial-pick", "label": "Editorial Pick" },
-    { "id": "popular-products", "label": "Popular Products" }
+    { "id": "best-price-deal", "label": "Best Price Deal" },
+    { "id": "amazon-product-spotlight", "label": "Amazon Product Spotlight" },
+    { "id": "books-reading-deals", "label": "Books & Reading Deals" },
+    { "id": "technology-gadgets", "label": "Technology & Gadgets" },
+    { "id": "home-everyday-essentials", "label": "Home & Everyday Essentials" },
+    { "id": "seasonal-offers", "label": "Seasonal Offers" },
+    { "id": "limited-time-deals", "label": "Limited-Time Deals" },
+    { "id": "smart-product-bundles", "label": "Smart Product Bundles" },
+    { "id": "product-price-comparison", "label": "Product Price Comparison" },
+    { "id": "best-value-collections", "label": "Best Value Collections" }
   ],
   "products": [],
   "bundles": []

@@ -1,0 +1,31 @@
+---
+import type { ProductEntry } from '../../lib/catalogTypes';
+import ProductMediaBox from '../shared/ProductMediaBox.astro';
+import ComparisonTable from '../shared/ComparisonTable.astro';
+import AffiliateCtaButton from '../shared/AffiliateCtaButton.astro';
+import AffiliateDisclosureBar from '../shared/AffiliateDisclosureBar.astro';
+
+interface Props { product: ProductEntry; }
+const { product } = Astro.props;
+const accent = '#ec4899';
+const priceText = product.verifiedPrice !== null ? `${product.currency} ${product.verifiedPrice.toFixed(2)}` : 'Price Not Verified';
+---
+<section class="card" style={`border-color:${accent}66;`}>
+  <span class="badge" style={`color:${accent}; border-color:${accent}66;`}>03 · Books &amp; Reading Deals</span>
+  <div style="display:grid; grid-template-columns: minmax(180px, 260px) 1fr; gap:22px; margin-top:14px;">
+    <ProductMediaBox imageUrl={product.imageUrl} imageAlt={product.imageAlt} isSampleDemo={product.isSampleDemo} accentHex={accent} />
+    <div>
+      <h1 style="margin:0 0 6px;">{product.title}</h1>
+      <p style="color:var(--muted); margin:0 0 10px;">Publisher/Brand: {product.brand} · ISBN: {product.skuOrIsbn}</p>
+      <p style="font-size:0.94rem; margin:0 0 14px;">{product.description}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:14px;">
+        <span style={`font-size:1.6rem; font-weight:900; color:${accent};`}>{priceText}</span>
+        <span style="color:var(--muted); font-size:0.86rem;">Availability: {product.availability} · Checked: {product.checkedAt ?? 'Not checked'}</span>
+      </div>
+      <AffiliateCtaButton affiliateUrl={product.affiliateUrl} merchant={product.merchant} accentHex={accent} label={`Get Edition at ${product.merchant}`} />
+    </div>
+  </div>
+  <h2 style="margin:22px 0 10px; font-size:1.1rem;">Edition &amp; Bookstore Comparison</h2>
+  <ComparisonTable comparisons={product.comparisons} currency={product.currency} />
+  <AffiliateDisclosureBar merchant={product.merchant} isSampleDemo={product.isSampleDemo} />
+</section>

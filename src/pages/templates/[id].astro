@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TemplateRenderer from '../../components/TemplateRenderer.astro';
+import { TEMPLATE_LIST } from '../../lib/templateRegistry';
+import { buildSampleProductForTemplate } from '../../lib/sampleCatalogDemo';
+
+export function getStaticPaths() {
+  return TEMPLATE_LIST.map((tpl) => ({
+    params: { id: tpl.id },
+    props: { tpl },
+  }));
+}
+
+const { tpl } = Astro.props;
+const sampleProduct = buildSampleProductForTemplate(tpl.id);
+---
+<BaseLayout
+  title={`${tpl.name} — Sample Template Preview`}
+  description={`Sample preview of the ${tpl.name} landing page template for Best Deals Hub.`}
+  canonicalPath={`/templates/${tpl.id}/`}
+>
+  <div
+    style="margin-bottom: 18px; padding: 12px 14px; border-radius: 10px; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.4); font-size: 0.88rem;"
+  >
+    <strong>SAMPLE PREVIEW — NOT A REAL OFFER:</strong> Demonstrating Template {tpl.number} ({tpl.name}). No live merchant prices, discounts, or affiliate links are active in this preview.{' '}
+    <a href="/templates/">← Back to Template Gallery</a>
+  </div>
+
+  <TemplateRenderer product={sampleProduct} />
+</BaseLayout>

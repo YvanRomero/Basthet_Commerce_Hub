@@ -78,11 +78,12 @@ import catalog from '../data/catalog.json';
   <section id="templates">
     <h2>10-Template Landing Architecture (Ready)</h2>
     <p style="color: var(--muted); font-size: 0.92rem;">
-      Shared Astro component architecture prepared for upcoming automated product and campaign pages:
+      Shared Astro component architecture prepared for upcoming automated product and campaign pages.{' '}
+      <a href="/templates/">Open Template Gallery →</a>
     </p>
     <div style="display: flex; flex-wrap: wrap; gap: 8px;">
       {catalog.templates.map((tpl) => (
-        <span class="badge">{tpl.label}</span>
+        <a href={`/templates/${tpl.id}/`} class="badge">{tpl.label}</a>
       ))}
     </div>
   </section>

@@ -1,0 +1,32 @@
+---
+import type { ProductEntry } from '../../lib/catalogTypes';
+import ProductMediaBox from '../shared/ProductMediaBox.astro';
+import ComparisonTable from '../shared/ComparisonTable.astro';
+import AffiliateCtaButton from '../shared/AffiliateCtaButton.astro';
+import AffiliateDisclosureBar from '../shared/AffiliateDisclosureBar.astro';
+
+interface Props { product: ProductEntry; }
+const { product } = Astro.props;
+const accent = '#eab308';
+const priceText = product.verifiedPrice !== null ? `${product.currency} ${product.verifiedPrice.toFixed(2)}` : 'Price Not Verified';
+---
+<section class="card" style={`border: 1px solid ${accent}66;`}>
+  <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+    <span class="badge" style={`color:${accent}; border-color:${accent}66;`}>07 · Limited-Time Deals</span>
+    <span style="font-size:0.84rem; color:var(--muted);">Last verified: {product.checkedAt ?? 'Not checked'} (No fake countdowns)</span>
+  </div>
+  <h1 style="margin:0 0 14px;">{product.title}</h1>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px;">
+    <ProductMediaBox imageUrl={product.imageUrl} imageAlt={product.imageAlt} isSampleDemo={product.isSampleDemo} accentHex={accent} />
+    <div class="card" style="background:#070b18;">
+      <div style={`font-size:1.8rem; font-weight:900; color:${accent};`}>{priceText}</div>
+      <p style="font-size:0.9rem; margin:8px 0;"><strong>Merchant:</strong> {product.merchant}</p>
+      <p style="font-size:0.9rem; margin:0 0 12px;"><strong>Availability:</strong> {product.availability}</p>
+      <p style="color:var(--muted); font-size:0.9rem; margin:0 0 16px;">{product.description}</p>
+      <AffiliateCtaButton affiliateUrl={product.affiliateUrl} merchant={product.merchant} accentHex={accent} />
+    </div>
+  </div>
+  <h2 style="margin:22px 0 10px; font-size:1.1rem;">Verified Offer Breakdown</h2>
+  <ComparisonTable comparisons={product.comparisons} currency={product.currency} />
+  <AffiliateDisclosureBar merchant={product.merchant} isSampleDemo={product.isSampleDemo} />
+</section>

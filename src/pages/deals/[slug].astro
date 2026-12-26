@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TemplateRenderer from '../../components/TemplateRenderer.astro';
+import catalog from '../../data/catalog.json';
+import type { ProductEntry } from '../../lib/catalogTypes';
+
+export function getStaticPaths() {
+  const products = (catalog.products ?? []) as ProductEntry[];
+  return products.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props as { product: ProductEntry };
+const siteOrigin = import.meta.env.PUBLIC_SITE_URL || Astro.site?.href || 'https://best-deals-hub.pages.dev';
+
+// Emit Product and BreadcrumbList JSON-LD ONLY when underlying data is verified.
+const jsonLdBlocks: Record<string, unknown>[] = product.isVerified
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteOrigin },
+          { '@type': 'ListItem', position: 2, name: product.category, item: `${siteOrigin}#categories` },
+          { '@type': 'ListItem', position: 3, name: product.title, item: new URL(`/deals/${product.slug}/`, siteOrigin).href },
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.title,
+        sku: product.skuOrIsbn,
+        brand: { '@type': 'Brand', name: product.brand },
+        description: product.description,
+        ...(product.verifiedPrice !== null
+          ? {
+              offers: {
+                '@type': 'Offer',
+                priceCurrency: product.currency,
+                price: product.verifiedPrice,
+                url: product.affiliateUrl ?? undefined,
+              },
+            }
+          : {}),
+      },
+    ]
+  : [];
+---
+<BaseLayout
+  title={product.title}
+  description={product.description}
+  canonicalPath={`/deals/${product.slug}/`}
+  jsonLdBlocks={jsonLdBlocks}
+>
+  <TemplateRenderer product={product} />
+</BaseLayout>

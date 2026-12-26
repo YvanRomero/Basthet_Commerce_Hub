@@ -1,0 +1,31 @@
+---
+interface Props {
+  affiliateUrl: string | null;
+  merchant: string;
+  accentHex?: string;
+  label?: string;
+}
+
+const {
+  affiliateUrl,
+  merchant,
+  accentHex = '#00d4ff',
+  label = `Check Offer at ${merchant}`,
+} = Astro.props;
+---
+{affiliateUrl ? (
+  <a
+    href={affiliateUrl}
+    rel="nofollow sponsored noopener"
+    target="_blank"
+    style={`display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 800; background: ${accentHex}; color: #030612; text-decoration: none;`}
+  >
+    {label} →
+  </a>
+) : (
+  <span
+    style="display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 700; background: #1e293b; color: #94a3b8; cursor: not-allowed;"
+  >
+    Merchant Link Not Configured
+  </span>
+)}

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TEMPLATE_LIST } from '../../lib/templateRegistry';
+---
+<BaseLayout
+  title="Landing Page Template Gallery"
+  description="Browse the 10 reusable commercial landing page templates for Best Deals Hub."
+  canonicalPath="/templates/"
+>
+  <section style="margin-bottom: 24px;">
+    <span class="badge">Landing Page Factory · 10 Templates</span>
+    <h1 style="margin: 12px 0 8px;">Commercial Landing Page Templates</h1>
+    <p style="color: var(--muted); max-width: 740px;">
+      Each template below uses a distinct visual hierarchy and responsive mobile-first layout. Previews are clearly labeled as sample demonstrations and do not represent live offers or prices.
+    </p>
+  </section>
+
+  <div class="grid">
+    {TEMPLATE_LIST.map((tpl) => (
+      <article class="card" style={`border-top: 3px solid ${tpl.accentHex}; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;`}>
+        <div>
+          <span class="badge" style={`color:${tpl.accentHex}; border-color:${tpl.accentHex}66;`}>{tpl.number} · {tpl.categoryFocus}</span>
+          <h2 style="margin: 10px 0 6px; font-size: 1.2rem;">{tpl.name}</h2>
+          <p style="color: var(--muted); font-size: 0.9rem; margin: 0;">{tpl.summary}</p>
+        </div>
+        <a href={`/templates/${tpl.id}/`} style={`font-weight: 700; color: ${tpl.accentHex};`}>
+          Preview sample template →
+        </a>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

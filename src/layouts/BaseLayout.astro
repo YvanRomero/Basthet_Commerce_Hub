@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   canonicalPath?: string;
+  jsonLdBlocks?: Record<string, unknown>[];
 }
 
-const { title, description, canonicalPath = '/' } = Astro.props;
+const { title, description, canonicalPath = '/', jsonLdBlocks = [] } = Astro.props;
 const configuredBase = import.meta.env.PUBLIC_SITE_URL || Astro.site?.href || 'https://best-deals-hub.pages.dev';
 const canonicalUrl = new URL(canonicalPath, configuredBase).href;
 const brand = catalog.siteConfig.brandName;
@@ -25,6 +26,9 @@ const brand = catalog.siteConfig.brandName;
     <meta property="og:title" content={`${title} | ${brand}`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {jsonLdBlocks.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
     <style>
       :root {
         --bg: #070b18;
@@ -112,7 +116,7 @@ const brand = catalog.siteConfig.brandName;
         <nav class="nav-links" aria-label="Main navigation">
           <a href="/">Home</a>
           <a href="/#categories">Categories</a>
-          <a href="/#templates">Templates</a>
+          <a href="/templates/">Templates</a>
           <a href="/privacy/">Privacy &amp; Disclosure</a>
         </nav>
       </div>

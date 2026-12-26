@@ -1,32 +1,29 @@
 ---
-export interface ProductRecord {
-  slug: string;
-  skuOrIsbn: string;
-  name: string;
-  brand: string;
-  category: string;
-  template: string;
-  price: number;
-  currency: string;
-  affiliateUrl: string;
-  description: string;
-}
+import type { ProductEntry } from '../lib/catalogTypes';
+import BestPriceDealTemplate from './templates/BestPriceDealTemplate.astro';
+import AmazonSpotlightTemplate from './templates/AmazonSpotlightTemplate.astro';
+import BooksReadingTemplate from './templates/BooksReadingTemplate.astro';
+import TechnologyGadgetsTemplate from './templates/TechnologyGadgetsTemplate.astro';
+import HomeEssentialsTemplate from './templates/HomeEssentialsTemplate.astro';
+import SeasonalOffersTemplate from './templates/SeasonalOffersTemplate.astro';
+import LimitedTimeDealsTemplate from './templates/LimitedTimeDealsTemplate.astro';
+import SmartBundlesTemplate from './templates/SmartBundlesTemplate.astro';
+import PriceComparisonTemplate from './templates/PriceComparisonTemplate.astro';
+import BestValueCollectionsTemplate from './templates/BestValueCollectionsTemplate.astro';
 
 interface Props {
-  product: ProductRecord;
+  product: ProductEntry;
 }
 
 const { product } = Astro.props;
 ---
-<article class="card">
-  <span class="badge">{product.template}</span>
-  <h1 style="margin: 12px 0 6px;">{product.name}</h1>
-  <p style="color: var(--muted);">{product.brand} · {product.category} · {product.skuOrIsbn}</p>
-  <p>{product.description}</p>
-  <p style="font-size: 1.5rem; font-weight: 800; color: var(--accent2);">
-    {product.currency} {product.price.toFixed(2)}
-  </p>
-  <a href={product.affiliateUrl} rel="nofollow sponsored noopener" target="_blank">
-    View at merchant →
-  </a>
-</article>
+{product.templateId === 'best-price-deal' && <BestPriceDealTemplate product={product} />}
+{product.templateId === 'amazon-product-spotlight' && <AmazonSpotlightTemplate product={product} />}
+{product.templateId === 'books-reading-deals' && <BooksReadingTemplate product={product} />}
+{product.templateId === 'technology-gadgets' && <TechnologyGadgetsTemplate product={product} />}
+{product.templateId === 'home-everyday-essentials' && <HomeEssentialsTemplate product={product} />}
+{product.templateId === 'seasonal-offers' && <SeasonalOffersTemplate product={product} />}
+{product.templateId === 'limited-time-deals' && <LimitedTimeDealsTemplate product={product} />}
+{product.templateId === 'smart-product-bundles' && <SmartBundlesTemplate product={product} />}
+{product.templateId === 'product-price-comparison' && <PriceComparisonTemplate product={product} />}
+{product.templateId === 'best-value-collections' && <BestValueCollectionsTemplate product={product} />}

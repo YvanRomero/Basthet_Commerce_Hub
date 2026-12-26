@@ -1,0 +1,137 @@
+---
+import catalog from '../data/catalog.json';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = '/' } = Astro.props;
+const configuredBase = import.meta.env.PUBLIC_SITE_URL || Astro.site?.href || 'https://best-deals-hub.pages.dev';
+const canonicalUrl = new URL(canonicalPath, configuredBase).href;
+const brand = catalog.siteConfig.brandName;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | {brand}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:title" content={`${title} | ${brand}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <style>
+      :root {
+        --bg: #070b18;
+        --surface: #0f172a;
+        --surface-alt: #131d36;
+        --border: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #00d4ff;
+        --accent2: #00f59b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(7, 11, 24, 0.94);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+      }
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 1.15rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        color: var(--text);
+      }
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        font-size: 0.92rem;
+        flex-wrap: wrap;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: rgba(0, 212, 255, 0.12);
+        border: 1px solid rgba(0, 212, 255, 0.35);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      footer {
+        margin-top: 56px;
+        border-top: 1px solid var(--border);
+        padding: 28px 0 40px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-bar">
+        <a href="/" class="brand">{brand}</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/#categories">Categories</a>
+          <a href="/#templates">Templates</a>
+          <a href="/privacy/">Privacy &amp; Disclosure</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top: 28px;">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><strong>{brand}</strong> — {catalog.siteConfig.tagline}</p>
+        <p>{catalog.siteConfig.affiliateDisclosure}</p>
+        <p>
+          Contact: <a href={`mailto:${catalog.siteConfig.contactEmail}`}>{catalog.siteConfig.contactEmail}</a>
+          · <a href="/privacy/">Privacy Policy</a>
+          · <a href="/sitemap-index.xml">Sitemap</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+export interface ProductRecord {
+  slug: string;
+  skuOrIsbn: string;
+  name: string;
+  brand: string;
+  category: string;
+  template: string;
+  price: number;
+  currency: string;
+  affiliateUrl: string;
+  description: string;
+}
+
+interface Props {
+  product: ProductRecord;
+}
+
+const { product } = Astro.props;
+---
+<article class="card">
+  <span class="badge">{product.template}</span>
+  <h1 style="margin: 12px 0 6px;">{product.name}</h1>
+  <p style="color: var(--muted);">{product.brand} · {product.category} · {product.skuOrIsbn}</p>
+  <p>{product.description}</p>
+  <p style="font-size: 1.5rem; font-weight: 800; color: var(--accent2);">
+    {product.currency} {product.price.toFixed(2)}
+  </p>
+  <a href={product.affiliateUrl} rel="nofollow sponsored noopener" target="_blank">
+    View at merchant →
+  </a>
+</article>

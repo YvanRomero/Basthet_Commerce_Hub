@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import catalog from '../data/catalog.json';
+---
+<BaseLayout
+  title="Transparent Deals & Price Comparisons"
+  description="Best Deals Hub helps shoppers discover affordable products, books, transparent price comparisons, and smart bundles."
+  canonicalPath="/"
+>
+  <section class="card" style="margin-bottom: 26px; background: linear-gradient(135deg, #0b142c, #0f172a);">
+    <span class="badge">Transparent Price Comparisons &amp; Smart Bundles</span>
+    <h1 style="margin: 12px 0 8px; font-size: clamp(1.65rem, 3vw, 2.3rem);">
+      Compare before you buy. Honest deals, clear totals.
+    </h1>
+    <p style="color: var(--muted); max-width: 720px; margin: 0 0 18px;">
+      {catalog.siteConfig.tagline} We compare product prices, shipping, and availability with dated checks before recommending any merchant.
+    </p>
+    <input
+      id="catalogSearch"
+      type="search"
+      aria-label="Search deals and comparisons"
+      placeholder="Search verified products, books, or bundles..."
+      style="width: 100%; max-width: 460px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); background: #070b18; color: var(--text);"
+    />
+  </section>
+
+  <section id="categories" style="margin-bottom: 30px;">
+    <h2>Storefront Sections</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Physical Products</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Everyday essentials, tech gadgets, and home items evaluated by total buyer cost.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Books &amp; Editions</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Affordable print books, ebooks, and educational editions with ISBN matching.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Price Comparisons</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Side-by-side merchant totals including shipping and taxes when available.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Smart Bundles</h3>
+        <p style="color: var(--muted); font-size: 0.92rem;">
+          Curated multi-item sets clearly distinguishing affiliate lists from single-checkout bundles.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog" style="margin-bottom: 30px;">
+    <h2>Published Deals &amp; Comparisons</h2>
+    {catalog.products.length === 0 ? (
+      <div class="card" style="border-style: dashed;">
+        <p style="margin: 0; font-weight: 700;">No verified listings published yet.</p>
+        <p style="margin: 6px 0 0; color: var(--muted); font-size: 0.92rem;">
+          Catalog entries appear here only after verified price checks and approved affiliate links are synced from BASTHET Growth Engine. No placeholder prices or unverified discounts are shown.
+        </p>
+      </div>
+    ) : (
+      <div class="grid">
+        {catalog.products.map((p: any) => (
+          <article class="card">
+            <h3>{p.name}</h3>
+            <p>{p.currency} {p.price}</p>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section id="templates">
+    <h2>10-Template Landing Architecture (Ready)</h2>
+    <p style="color: var(--muted); font-size: 0.92rem;">
+      Shared Astro component architecture prepared for upcoming automated product and campaign pages:
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+      {catalog.templates.map((tpl) => (
+        <span class="badge">{tpl.label}</span>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

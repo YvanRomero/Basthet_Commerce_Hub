@@ -1,0 +1,22 @@
+{
+  "siteConfig": {
+    "brandName": "Best Deals Hub",
+    "tagline": "Transparent price comparisons, affordable products, and smart bundles.",
+    "affiliateDisclosure": "Affiliate Disclosure: When published listings include partner links to external merchants, qualifying purchases may earn a commission at no extra cost to you. We do not claim a price is the lowest on the market unless verified.",
+    "contactEmail": "contact@best-deals-hub.pages.dev"
+  },
+  "templates": [
+    { "id": "fair-price", "label": "Fair Price" },
+    { "id": "featured-deal", "label": "Featured Deal" },
+    { "id": "smart-bundle", "label": "Smart Bundle" },
+    { "id": "price-comparator", "label": "Price Comparator" },
+    { "id": "budget-bookstore", "label": "Budget Bookstore" },
+    { "id": "seasonal-campaign", "label": "Seasonal Campaign" },
+    { "id": "tech-gadgets", "label": "Tech & Gadgets" },
+    { "id": "home-essentials", "label": "Home Essentials" },
+    { "id": "editorial-pick", "label": "Editorial Pick" },
+    { "id": "popular-products", "label": "Popular Products" }
+  ],
+  "products": [],
+  "bundles": []
+}
